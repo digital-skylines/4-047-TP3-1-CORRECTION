@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import RoomCard from '@/components/RoomCard.vue';
 import ClockWidget from '@/components/ClockWidget.vue';
 import { rooms } from '@/data/rooms.js';
@@ -10,13 +10,13 @@ const favorites = useFavoritesStore();
 const search = ref("");
 const building = ref("");
 
-function filteredRooms() {
+const filteredRooms = computed(() => {
     console.log("Filtrage des salles");
     return rooms.filter(room => {
         if (building.value && room.building !== building.value) return false;
         return room.name.toLowerCase().includes(search.value.toLowerCase());
     });
-}
+});
 </script>
 
 <template>
@@ -34,11 +34,11 @@ function filteredRooms() {
         </select>
     </div>
 
-    <p>{{ filteredRooms().length }} salle(s)</p>
+    <p>{{ filteredRooms.length }} salle(s)</p>
 
     <div class="room-list">
         <RoomCard
-            v-for="room in filteredRooms()"
+            v-for="room in filteredRooms"
             :key="room.floor"
             :room="room"
             :capacity="room.capacity"
