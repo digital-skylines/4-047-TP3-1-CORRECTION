@@ -39,7 +39,7 @@ const filteredRooms = computed(() => {
     <div class="room-list">
         <RoomCard
             v-for="room in filteredRooms"
-            :key="room.floor"
+            :key="room.id"
             :room="room"
             :capacity="room.capacity"
             :favorite="favorites.isFavorite(room.id)"

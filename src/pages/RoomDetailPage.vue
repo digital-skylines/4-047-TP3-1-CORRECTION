@@ -5,7 +5,7 @@ import { rooms } from '@/data/rooms.js';
 
 const route = useRoute();
 
-const room = computed(() => rooms.find(item => item.id === route.params.id));
+const room = computed(() => rooms.find(item => item.id === Number(route.params.id)));
 </script>
 
 <template>
