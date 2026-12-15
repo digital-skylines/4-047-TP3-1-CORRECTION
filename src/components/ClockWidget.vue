@@ -1,13 +1,18 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 
 const now = ref(new Date());
+let timer;
 
 onMounted(() => {
-    setInterval(() => {
+    timer = setInterval(() => {
         now.value = new Date();
         console.log("Mise à jour de l'horloge");
     }, 1000);
+});
+
+onUnmounted(() => {
+    clearInterval(timer);
 });
 </script>
 
