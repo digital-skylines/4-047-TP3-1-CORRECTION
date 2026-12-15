@@ -1,8 +1,9 @@
 <script setup>
+import { storeToRefs } from 'pinia';
 import { RouterLink } from 'vue-router';
 import { useFavoritesStore } from '@/stores/favorites.js';
 
-const { count } = useFavoritesStore();
+const { count } = storeToRefs(useFavoritesStore());
 </script>
 
 <template>
